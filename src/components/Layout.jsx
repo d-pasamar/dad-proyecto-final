@@ -5,6 +5,7 @@ import { useAuth } from "../contexts/AuthContext.jsx";
 
 // Estilos
 import "../assets/css/Layout.css";
+import logoImg from "../assets/icon.png";
 
 /**
  * Componente Wrapper (Envoltorio).
@@ -40,7 +41,7 @@ export default function Layout({ children }) {
           {/* LOGO Y TÍTULO */}
           <div className="logo-section">
             <Link to="/dashboard" className="logo-link">
-              <span className="logo-icon">📊</span>
+              <img src={logoImg} alt="Logo" className="nav-logo" />
               <h1>Portfolio App</h1>
             </Link>
           </div>

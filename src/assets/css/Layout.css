@@ -43,14 +43,17 @@
   opacity: 0.9;
 }
 
-.logo-icon {
-  font-size: 2rem;
+.nav-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
 }
 
 .logo-section h1 {
   font-size: 1.5rem;
   margin: 0;
   font-weight: 700;
+  color: white;
 }
 
 /* Navigation */

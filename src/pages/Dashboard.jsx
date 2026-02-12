@@ -6,12 +6,11 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext.jsx";
 import Layout from "../components/Layout.jsx";
 import {
-  getUserPortfolios,
+  getPortfoliosByUser,
   createPortfolio,
   deletePortfolio,
 } from "../services/portfolioService.js";
-
-import { getPortfolioAssets } from "../services/assetService";
+import { getPortfolioAssets } from "../services/assetService.js";
 
 // Estilos
 import "../assets/css/Dashboard.css";
@@ -42,7 +41,7 @@ export default function Dashboard() {
     setLoading(true);
     try {
       // Llamada al servicio para obtener portafolios del usuario actual
-      const data = await getUserPortfolios(user.id);
+      const data = await getPortfoliosByUser(user.id);
       setPortfolios(data);
 
       // CARGA DE ACTIVOS: Para cada portafolio, traemos sus activos vinculados

@@ -5,73 +5,85 @@ import { fetchSupabase } from "./supabaseClient.js";
 /**
  * Obtiene todos los portfolios de un 'user'
  */
-export async function getUserPortfolios(userId) {
-  const { data, error } = await fetchSupabase
-    .from("portfolios")
-    .select("*")
-    .eq("user_id", userId)
-    .order("created_at", { ascending: true });
-
-  if (error) throw error;
-  return data;
-}
-
-/**
- * Obtiene un portfolio por ID
- */
-export async function getPortfolioById(portfolioId) {
-  const { data, error } = await fetchSupabase
-    .from("portfolios")
-    .select("*")
-    .eq("id", portfolioId)
-    .single();
-
-  if (error) throw error;
-  return data;
+export async function getPortfoliosByUser(userId) {
+  try {
+    const portfolios = await fetchSupabase(
+      `portfolios?user_id=eq.${userId}&order=created_at.desc`,
+    );
+    return portfolios || [];
+  } catch (error) {
+    console.error("Error en getPortfoliosByUser:", error);
+    throw error;
+  }
 }
 
 /**
  * Crea un nuevo portfolio
  */
 export async function createPortfolio(userId, name) {
-  const { data, error } = await fetchSupabase
-    .from("portfolios")
-    .insert([
-      {
-        name: name.trim(),
-        user_id: userId,
-      },
-    ])
-    .select()
-    .single();
+  try {
+    if (!name || name.trim().length < 1) {
+      throw new Error("El nombre del portafolio es requerido");
+    }
 
-  if (error) throw error;
-  return data;
+    const portfolioBody = JSON.stringify([
+      { user_id: userId, name: name.trim() },
+    ]);
+
+    const data = await fetchSupabase("portfolios", {
+      method: "POST",
+      body: portfolioBody,
+      headers: {
+        Prefer: "return=representation",
+      },
+    });
+
+    if (!data || data.length === 0) {
+      throw new Error("Error al crear el portafolio");
+    }
+
+    return data[0];
+  } catch (error) {
+    console.error("Error en createPortfolio:", error);
+    throw error;
+  }
 }
 
 /**
  * Actualiza el nombre de un portfolio
  */
 export async function updatePortfolioName(portfolioId, newName) {
-  const { data, error } = await fetchSupabase
-    .from("portfolios")
-    .update({ name: newName.trim() })
-    .eq("id", portfolioId)
-    .select()
-    .single();
+  try {
+    if (!newName || newName.trim().length < 1) {
+      throw new Error("El nombre del portafolio es requerido");
+    }
 
-  if (error) throw error;
-  return data;
+    const updated = await fetchSupabase(`portfolios?id=eq.${portfolioId}`, {
+      method: "PATCH",
+      body: JSON.stringify({ name: newName.trim() }),
+      headers: {
+        "Content-Type": "application/json",
+        Prefer: "return=representation",
+      },
+    });
+
+    return updated[0];
+  } catch (error) {
+    console.error("Error en updatePortfolioName:", error);
+    throw error;
+  }
 }
 
 /**
  * Borra un portfolio y todos sus assets
  */
 export async function deletePortfolio(portfolioId) {
-  const { error } = await fetchSupabase
-    .from("portfolios")
-    .delete()
-    .eq("id", portfolioId);
-
-  if (error) throw error;
+  try {
+    await fetchSupabase(`portfolios?id=eq.${portfolioId}`, {
+      method: "DELETE",
+    });
+  } catch (error) {
+    console.error("Error en deletePortfolio:", error);
+    throw error;
+  }
 }
