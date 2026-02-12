@@ -1,5 +1,5 @@
 // src/services/authService.js
-import { fetchSupabase } from "./supabaseClient";
+import { fetchSupabase } from "./supabaseClient.js";
 
 /**
  * Encontrar usuario por el nombre.
