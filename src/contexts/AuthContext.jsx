@@ -117,6 +117,7 @@ export const AuthProvider = ({ children }) => {
     async (name) => {
       try {
         const userData = await loginUser(name);
+        console.log('Usuario recibido:', userData) 
         saveUserToStorage(userData);
         return userData;
       } catch (error) {
