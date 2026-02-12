@@ -5,6 +5,7 @@ import { AuthProvider } from "./contexts/AuthContext.jsx";
 
 import Login from "./pages/Login.jsx";
 
+import Dashboard from "./pages/Dashboard.jsx";
 
 export default function App() {
   return (
@@ -13,6 +14,22 @@ export default function App() {
         <Routes>
           {/* Rutas públicas */}
           <Route path="/login" element={<Login />} />
+
+          {/* Rutas protegidas */}
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Redirección por defecto */}
+          <Route path="/" element={<Navigate to="/login" replace />} />
+
+          {/* Ruta 404 */}
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

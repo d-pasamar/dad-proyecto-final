@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useAuth } from "../contexts/AuthContext.jsx";
+import Layout from "../components/Layout.jsx";
 
-import Layout from "../components/Layout";
 import {
   getUserPortfolios,
   createPortfolio,
