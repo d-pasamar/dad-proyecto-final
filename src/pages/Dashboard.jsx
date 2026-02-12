@@ -5,12 +5,12 @@ import { useNavigate } from "react-router-dom";
 
 import { useAuth } from "../contexts/AuthContext.jsx";
 import Layout from "../components/Layout.jsx";
-
 import {
   getUserPortfolios,
   createPortfolio,
   deletePortfolio,
-} from "../services/portfolioService";
+} from "../services/portfolioService.js";
+
 import { getPortfolioAssets } from "../services/assetService";
 
 // Estilos
