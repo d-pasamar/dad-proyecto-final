@@ -1,13 +1,20 @@
-import Login from "./pages/Login";
-import { AuthProvider } from "./contexts/AuthContext";
+// src/App.jsx
+
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider } from "./contexts/AuthContext.jsx";
+
+import Login from "./pages/Login.jsx";
+
 
 export default function App() {
   return (
     <AuthProvider>
-      <div>
-        <h1>Portfolio App en construcción</h1>
-        <Login />
-      </div>
+      <BrowserRouter>
+        <Routes>
+          {/* Rutas públicas */}
+          <Route path="/login" element={<Login />} />
+        </Routes>
+      </BrowserRouter>
     </AuthProvider>
   );
 }

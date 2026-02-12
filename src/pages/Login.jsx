@@ -6,6 +6,8 @@ import { useAuth } from "../contexts/AuthContext.jsx";
 
 // Estilos
 import "../assets/css/Auth.css";
+// Logo
+import logoImg from "../assets/icon.png";
 
 /**
  * Componente de Inicio de Sesión.
@@ -68,7 +70,9 @@ export default function Login() {
     <div className="auth-container">
       <div className="auth-card">
         <div className="auth-header">
-          <div className="logo">📊</div>
+          <div className="logo">
+            <img src={logoImg} alt="Logo" className="auth-logo" />
+          </div>
           <h1>Iniciar Sesión</h1>
           <p>Bienvenido a tu Portfolio de Inversión</p>
         </div>
