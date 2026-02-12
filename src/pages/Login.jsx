@@ -1,45 +1,105 @@
+// src/pages/Login.jsx
+
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext.jsx";
 
+// Estilos
+import "../assets/css/Auth.css";
+
+/**
+ * Componente de Inicio de Sesión.
+ * Maneja la entrada del usuario, validaciones básicas y comunicación con el AuthContext.
+ */
 export default function Login() {
-  const [isRegister, setIsRegister] = useState(false);
-  const [username, setUsername] = useState("");
+  const [name, setName] = useState(""); // Captura el texto del input
+  const [error, setError] = useState(""); // Almacena mensajes de error para el usuario
+  const [loading, setLoading] = useState(false); // Control el estado visual "espera"
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log(
-      "Intentando entrar con: ",
-      username,
-      "Modo registro: ",
-      isRegister,
-    );
+  // Hooks de React y Contexto
+  const { login } = useAuth(); // Se extrae la función login del contexto global
+  const navigate = useNavigate(); // Hook para redirigir al usuario tras el éxito
+
+  /**
+   * Handler del envío del formulario.
+   * @param {Event} e - Evento de submit del formulario.
+   */
+  const handleSubmit = async (e) => {
+    e.preventDefault(); // Evita que la página se recargue
+    setError(""); // Limpieza de errores previos
+
+    // Validaciones
+    if (!name.trim()) {
+      setError("Por favor, introduce tu nombre");
+      return;
+    }
+
+    if (name.trim().length < 3) {
+      setError("El nombre debe tener al menos 3 caracteres");
+      return;
+    }
+
+    // Activamos estado de carga para feedback visual (deshabilitar botones, etc.)
+    setLoading(true);
+
+    try {
+      // Intento de Login: Se llama a la función del Contexto
+      // Esta función a su vez llama al authService -> supabaseClient
+      const result = await login(name);
+
+      // Gestión de la respuesta
+      if (result.success) {
+        // Si el login es correcto, se navega a la ruta principal
+        navigate("/dashboard");
+      } else {
+        // Si falla, (ej: usuario no existe), mostramos el error que viene del backend
+        setError(result.error || "Error al iniciar sesión");
+      }
+    } catch (err) {
+      // Error de red o fallo inesperado
+      setError("Error de conexión. Inténtalo de nuevo.");
+    } finally {
+      // Desactivamos el estado de carga
+      setLoading(false);
+    }
   };
 
   return (
-    <div style={{ padding: "20px", textAlign: "center" }}>
-      <h2>{isRegister ? "Crear Cuenta" : "Iniciar Sesión"}</h2>
+    <div className="auth-container">
+      <div className="auth-card">
+        <div className="auth-header">
+          <div className="logo">📊</div>
+          <h1>Iniciar Sesión</h1>
+          <p>Bienvenido a tu Portfolio de Inversión</p>
+        </div>
 
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Nombre de usuario"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          style={{ padding: "10px", marginBottom: "10px" }}
-        />
-        <br />
-        <button type="submit" style={{ padding: "10px 20px" }}>
-          {isRegister ? "Registrarse" : "Entrar"}
-        </button>
-      </form>
+        <form onSubmit={handleSubmit} className="auth-form">
+          <div className="form-group">
+            <label htmlFor="name">Nombre de usuario</label>
+            <input
+              type="text"
+              id="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Introduce tu nombre"
+              disabled={loading}
+              autoFocus
+            />
+          </div>
 
-      <p
-        onClick={() => setIsRegister(!isRegister)}
-        style={{ cursor: "pointer", color: "blue" }}
-      >
-        {isRegister
-          ? "¿Ya tienes cuenta? Entra aquí"
-          : "¿No tienes cuenta? Regístrate"}
-      </p>
+          {error && <div className="error-message">{error}</div>}
+
+          <button type="submit" className="btn-primary" disabled={loading}>
+            {loading ? "Iniciando sesión..." : "Entrar"}
+          </button>
+        </form>
+
+        <div className="auth-footer">
+          <p>
+            ¿No tienes cuenta? <Link to="/register">Crear cuenta</Link>
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

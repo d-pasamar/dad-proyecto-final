@@ -1,4 +1,5 @@
 // src/services/authService.js
+
 import { fetchSupabase } from "./supabaseClient.js";
 
 /**
@@ -255,3 +256,9 @@ export async function changeUserRole(userId, newRole) {
     throw error;
   }
 }
+
+/**
+ * EXPORTAR COMO ALIAS PARA AuthContext.jsx
+ */
+export { getUserByName as loginUser };
+export { registerUserAndPortfolio as registerUser };

@@ -5,7 +5,7 @@ const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
   throw new Error(
-    "Missing Supabase environment variables. Check your .env file.",
+    "Falta las variables de entorno de Supabase. Revisa tu archivo .env.",
   );
 }
 
