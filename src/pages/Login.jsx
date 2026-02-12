@@ -48,14 +48,14 @@ export default function Login() {
       // Intento de Login: Se llama a la función del Contexto
       // Esta función a su vez llama al authService -> supabaseClient
       const result = await login(name);
-      console.log("Usuario recibido:", result);
+      // console.log("Usuario recibido:", result);
 
       // Gestión de la respuesta
       if (result && result.id) {
         // Si el login es correcto, se navega a la ruta principal
-        console.log("Intentando navegar...");
+        // console.log("Intentando navegar...");
         navigate("/dashboard");
-        console.log("Navegación OK");
+        // console.log("Navegación OK");
       } else {
         // Si falla, (ej: usuario no existe), mostramos el error que viene del backend
         setError(result.error || "Error al iniciar sesión");
