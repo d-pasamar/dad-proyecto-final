@@ -9,6 +9,7 @@ import Dashboard from "./pages/Dashboard.jsx";
 import PortfolioDetail from "./pages/PortfolioDetail.jsx";
 import SearchAssets from "./pages/SearchAssets.jsx";
 import Profile from "./pages/Profile.jsx";
+import AdminPanel from "./pages/AdminPanel.jsx";
 
 export default function App() {
   return (
@@ -51,6 +52,15 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <Profile />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute requireAdmin={true}>
+                <AdminPanel />
               </ProtectedRoute>
             }
           />

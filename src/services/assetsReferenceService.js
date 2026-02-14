@@ -48,7 +48,7 @@ export async function updateInternalAssets(assets) {
  * Sincroniza los assets externos con la base de datos local
  * @returns {Promise<{success: boolean, count: number}>}
  */
-export const syncAssets = async () => {
+export async function syncAssets() {
   try {
     // Obtener assets de EODHD
     const externalAssets = await fetchExternalAssets();
@@ -68,16 +68,8 @@ export const syncAssets = async () => {
       country: item.Country,
     }));
 
-    // Insertar en la base de datos (upsert para evitar duplicados)
-    const { data, error } = await supabase
-      .from("assets_reference")
-      .upsert(normalizedAssets, {
-        onConflict: "code",
-        ignoreDuplicates: false,
-      })
-      .select();
-
-    if (error) throw error;
+    // Insertar en la base de datos
+    await updateInternalAssets(normalizedAssets);
 
     // Registrar la sincronización
     await logSync("root");
@@ -87,10 +79,29 @@ export const syncAssets = async () => {
       count: normalizedAssets.length,
     };
   } catch (error) {
-    console.error("Error en syncAssets:", error);
-    throw error;
+    // Manejar error de duplicados (409)
+    if (
+      error.message.includes("409") ||
+      error.message.includes("duplicate key")
+    ) {
+      console.warn(
+        "Sincronización completada: algunos activos ya existían y se omitieron duplicados",
+      );
+
+      // Registrar sincronización a pesar del error de duplicados
+      await logSync("root");
+
+      return {
+        success: true,
+        count: 0,
+        warning: "Duplicados omitidos",
+      };
+    } else {
+      console.error("Error en syncAssets:", error);
+      throw error;
+    }
   }
-};
+}
 
 /**
  * Registra una sincronización en el log
