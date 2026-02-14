@@ -3,8 +3,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
-import { searchAssets } from "../services/assetsReferenceService";
-
+import { searchAssets } from "../services/assetsReferenceService.js";
 import { addAssetToPortfolio } from "../services/assetService.js";
 
 // Estilo
@@ -39,6 +38,7 @@ export default function SearchAssets() {
 
   // Buscar cuando cambie el debouncedQuery
   useEffect(() => {
+    //console.log("Debounced query modificada:", debouncedQuery);
     const performSearch = async () => {
       if (debouncedQuery.trim().length === 0) {
         setResults([]);
