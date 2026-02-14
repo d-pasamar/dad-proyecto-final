@@ -158,7 +158,7 @@ export default function PortfolioDetail() {
               type="text"
               value={tempName}
               onChange={(e) => setTempName(e.target.value)}
-              onKeyPress={(e) => e.key === "Enter" && handleSaveName()}
+              onKeyDown={(e) => e.key === "Enter" && handleSaveName()}
               autoFocus
               className="input-name"
             />
