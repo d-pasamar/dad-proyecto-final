@@ -1,0 +1,156 @@
+.portfolio-detail-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.portfolio-header {
+  background-color: #fff;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.portfolio-header h1 {
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.portfolio-header h1:hover {
+  color: #fbc44e;
+}
+
+.edit-name-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.input-name {
+  font-size: 24px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border: 2px solid #fbc44e;
+  border-radius: 6px;
+}
+
+.btn-save,
+.btn-cancel {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.btn-save {
+  background-color: #4caf50;
+  color: #fff;
+}
+
+.btn-cancel {
+  background-color: #999;
+  color: #fff;
+}
+
+.portfolio-actions {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+.assets-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.assets-header {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 10px;
+  background-color: #333;
+  color: #fff;
+  padding: 15px;
+  border-radius: 8px 8px 0 0;
+  font-weight: bold;
+}
+
+.assets-list {
+  background-color: #fff;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.asset-item {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.asset-item:last-child {
+  border-bottom: none;
+}
+
+.asset-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 10px;
+  padding: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.asset-row:hover {
+  background-color: #f5f5f5;
+}
+
+.asset-details {
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-top: 2px solid #fbc44e;
+}
+
+.view-details p {
+  margin: 10px 0;
+}
+
+.view-details .total {
+  font-size: 18px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 2px solid #ddd;
+}
+
+.detail-actions,
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-edit {
+  background-color: #4caf50;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit-form .form-group {
+  margin-bottom: 15px;
+}
+
+.edit-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .assets-header,
+  .asset-row {
+    grid-template-columns: 1fr 2fr 1fr;
+    font-size: 14px;
+  }
+}

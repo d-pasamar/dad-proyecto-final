@@ -6,6 +6,7 @@ import { AuthProvider } from "./contexts/AuthContext.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import Login from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
+import PortfolioDetail from "./pages/PortfolioDetail.jsx";
 
 export default function App() {
   return (
@@ -21,6 +22,15 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/portfolio/:id"
+            element={
+              <ProtectedRoute>
+                <PortfolioDetail />
               </ProtectedRoute>
             }
           />
