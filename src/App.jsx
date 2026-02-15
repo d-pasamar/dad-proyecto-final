@@ -13,6 +13,9 @@ import SearchAssets from "./pages/SearchAssets.jsx";
 import Profile from "./pages/Profile.jsx";
 import AdminPanel from "./pages/AdminPanel.jsx";
 
+// Estilo
+import './assets/css/App.css'
+
 export default function App() {
   return (
     <AuthProvider>
