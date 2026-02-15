@@ -4,7 +4,9 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./contexts/AuthContext.jsx";
 
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+
 import Login from "./pages/Login.jsx";
+import Register from "./pages/Register.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import PortfolioDetail from "./pages/PortfolioDetail.jsx";
 import SearchAssets from "./pages/SearchAssets.jsx";
@@ -18,6 +20,7 @@ export default function App() {
         <Routes>
           {/* Rutas públicas */}
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
 
           {/* Rutas protegidas */}
           <Route
